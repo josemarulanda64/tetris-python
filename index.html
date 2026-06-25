@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tetris</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <button id="theme-toggle" class="theme-toggle">
+      <span class="toggle-icon">&#9790;</span>
+      <span class="toggle-label">LIGHT</span>
+    </button>
+    <h1 class="game-title">TETRIS</h1>
+    <div class="game-container">
+      <canvas id="board" width="300" height="600"></canvas>
+
+      <aside class="panel">
+        <div class="panel-section">
+          <span class="label">SCORE</span>
+          <span class="value" id="score">0</span>
+        </div>
+        <div class="panel-section">
+          <span class="label">LINES</span>
+          <span class="value" id="lines">0</span>
+        </div>
+        <div class="panel-section">
+          <span class="label">LEVEL</span>
+          <span class="value" id="level">1</span>
+        </div>
+
+        <div class="panel-section">
+          <span class="label">NEXT</span>
+          <canvas id="next-canvas" width="120" height="120"></canvas>
+        </div>
+
+        <div class="panel-section">
+          <span class="label">SKIN</span>
+          <div class="skin-buttons">
+            <button class="skin-btn" data-skin="retro">Retro</button>
+            <button class="skin-btn" data-skin="neon">Neon</button>
+            <button class="skin-btn" data-skin="pastel">Pastel</button>
+            <button class="skin-btn" data-skin="pixel">Pixel</button>
+          </div>
+        </div>
+
+        <div class="panel-section controls">
+          <span class="label">CONTROLS</span>
+          <ul>
+            <li><kbd>←</kbd><kbd>→</kbd> mover</li>
+            <li><kbd>↑</kbd> rotar</li>
+            <li><kbd>↓</kbd> bajar</li>
+            <li><kbd>Space</kbd> caída</li>
+            <li><kbd>P</kbd> pausa</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <div id="overlay" class="overlay hidden">
+      <div class="overlay-box">
+
+        <!-- PAUSE PANEL -->
+        <div id="panel-pause" class="panel-content hidden">
+          <p class="overlay-title">PAUSA</p>
+          <div class="menu-buttons">
+            <button id="btn-resume">&#9654; Reanudar</button>
+            <button id="btn-restart-pause">&#8635; Reiniciar</button>
+            <button id="btn-controls">? Ver controles</button>
+          </div>
+          <div class="level-picker">
+            <span class="label">NIVEL INICIAL</span>
+            <div class="level-control">
+              <button id="btn-level-down">&#8722;</button>
+              <span id="start-level-display">1</span>
+              <button id="btn-level-up">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTROLS PANEL -->
+        <div id="panel-controls" class="panel-content hidden">
+          <p class="overlay-title">CONTROLES</p>
+          <ul class="controls-overlay-list">
+            <li><kbd>←</kbd> <kbd>→</kbd> <span>Mover</span></li>
+            <li><kbd>↑</kbd> / <kbd>X</kbd> <span>Rotar</span></li>
+            <li><kbd>↓</kbd> <span>Bajar suave</span></li>
+            <li><kbd>Space</kbd> <span>Caída dura</span></li>
+            <li><kbd>P</kbd> / <kbd>Esc</kbd> <span>Pausar</span></li>
+          </ul>
+          <button id="btn-back" class="btn-secondary">&#8592; Volver</button>
+        </div>
+
+        <!-- GAME OVER PANEL -->
+        <div id="panel-gameover" class="panel-content hidden">
+          <p class="overlay-title gameover-title">GAME OVER</p>
+          <p id="overlay-score"></p>
+
+          <div id="name-entry" class="hidden">
+            <p class="name-prompt">&#127942; ¡Nuevo récord!</p>
+            <input id="player-name" type="text" maxlength="12" placeholder="Tu nombre" autocomplete="off" />
+            <button id="btn-save-score">Guardar</button>
+          </div>
+
+          <div id="scores-panel">
+            <p class="label scores-label">TOP 5</p>
+            <ol id="scores-list"></ol>
+            <button id="btn-reset-scores" class="btn-danger">Resetear récords</button>
+          </div>
+
+          <button id="btn-restart">&#8635; Nueva partida</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
